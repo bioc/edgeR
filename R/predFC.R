@@ -2,6 +2,7 @@ predFC <- function(y,design,prior.count=0.125,offset=NULL,dispersion=NULL,weight
 UseMethod("predFC")
 
 predFC.DGEList <- function(y,design,prior.count=0.125,offset=NULL,dispersion=NULL,weights=NULL,...)
+#	Created 17 Aug 2011. Last modified 2 Dec 2026.
 {
 	if(is.null(offset)) offset <- getOffset(y)
 	if(is.null(dispersion)) dispersion <- getDispersion(y)
@@ -9,6 +10,7 @@ predFC.DGEList <- function(y,design,prior.count=0.125,offset=NULL,dispersion=NUL
 		dispersion <- 0
 		message("dispersion set to zero")
 	}
+	if(is.null(weights)) weights <- y$weights
 	predFC.default(y=y$counts,design=design,prior.count=prior.count,offset=offset,dispersion=dispersion,weights=weights,...)
 }
 
@@ -22,7 +24,7 @@ predFC.SummarizedExperiment <- function(y,design,prior.count=0.125,offset=NULL,d
 predFC.default <- function(y,design,prior.count=0.125,offset=NULL,dispersion=0,weights=NULL,...)
 #	Shrink log-fold-changes towards zero by augmenting data counts
 #	Gordon Smyth and Belinda Phipson
-#	17 Aug 2011. Last modified 9 Jul 2017.
+#	Created 17 Aug 2011. Last modified 9 Jul 2017.
 {
 #	Add prior counts in proportion to library sizes
 	out <- addPriorCount(y, offset=offset, prior.count=prior.count)
