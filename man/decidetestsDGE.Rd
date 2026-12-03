@@ -1,7 +1,7 @@
 \name{decideTests}
 \alias{decideTests.DGEExact}
 \alias{decideTests.DGELRT}
-\title{Multiple Testing Across Genes and Contrasts}
+\title{Decide Genewise Hypothesis Tests}
 \description{
 Identify which genes are significantly differentially expressed from an edgeR test object containing p-values and test statistics.
 }
@@ -9,7 +9,7 @@ Identify which genes are significantly differentially expressed from an edgeR te
 \method{decideTests}{DGELRT}(object, adjust.method="BH", p.value=0.05, lfc=0, \dots)
 }
 \arguments{
-  \item{object}{an object of class \code{DGEExact}, \code{DGELRT} or \code{glmQLFTest} from which p-values and log-fold-changes can be extracted.}
+  \item{object}{an object of class \code{DGEExact} or \code{DGELRT} from which p-values and log-fold-changes can be extracted.}
   \item{adjust.method}{character string specifying p-value adjustment method.
   Possible values are \code{"none"}, \code{"BH"}, \code{"fdr"}, \code{"BY"} and \code{"holm"}.
   See \code{\link[stats]{p.adjust}} for details.}
@@ -30,10 +30,13 @@ In this case, the log2-fold-change threshold \code{lfc} has to be achieved by at
 }
 \details{
 This function applies a multiple testing procedure and significance level cutoff to the genewise tests contained in an edgeR test object and collates the results in a data.frame table.
+The \code{object} containing genewise tests can be produced by \code{exactTest}, \code{glmLRT}, \code{glmQLFTest}, or \code{binQLFTest}.
 
 The function can optionally apply a logFC cutoff as well as a p-value or FDR cutoff (although logFC cutoffs are not recommended, see note below).
 If the statistical tests are on 1 degree of freedom, then the logFC cutoff is applied to the absolute coefficient or contrast.
 If the statistical tests are on more than 1 degree of freedom, then the logFC cutoff will be satisfied if any of the coefficients or contrasts that define the test are greater than the cutoff.
+
+For binomial GLM tests produced by \code{binQLFTest}, the considerations are the same but with log-odds-ratios \code{logOR} replacing log-fold-changes \code{logFC}.
 }
 \note{
 Although this function enables users to set p-value and logFC cutoffs simultaneously, this combination criterion is not recommended.
@@ -49,11 +52,12 @@ Users wanting to use fold change thresholding should consider using \code{glmTre
 ngenes <- 100
 x1 <- rnorm(6)
 x2 <- rnorm(6)
-design <- cbind(Intercept=1,x1,x2)
+design <- model.matrix(~x1+x2)
 beta <- matrix(0,ngenes,3)
 beta[,1] <- 4
 beta[1:20,2] <- rnorm(20)
-mu <- 2^(beta \%*\% t(design))
+eta <- beta \%*\% t(design)
+mu <- 2^eta
 y <- matrix(rnbinom(ngenes*6,mu=mu,size=10),ngenes,6)
 fit <- glmFit(y,design,dispersion=0.1)
 lrt <- glmLRT(fit,coef=2:3)
