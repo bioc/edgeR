@@ -47,10 +47,13 @@ Further questions about the package should be directed to the [Bioconductor supp
 	
 Baldoni PL\#, Chen L\#, Li M, Chen Y, Smyth GK (2025).
 Dividing out quantification uncertainty enables assessment of differential transcript usage with limma and edgeR.
-*Nucleic Acids Research*.
+*Nucleic Acids Research* 53(22), gkaf1305.
 [doi:10.1093/nar/gkaf1305](https://doi.org/10.1093/nar/gkaf1305)
 
-Chen Y, Chen L, Lun ATL, Baldoni PL, Smyth GK (2025). edgeR v4: powerful differential analysis of sequencing data with expanded functionality and improved support for small counts and larger datasets. *Nucleic Acids Research* 53(2), gkaf018. [doi:10.1093/nar/gkaf018](https://doi.org/10.1093/nar/gkaf018).
+Chen Y, Chen L, Lun ATL, Baldoni PL, Smyth GK (2025).
+edgeR v4: powerful differential analysis of sequencing data with expanded functionality and improved support for small counts and larger datasets.
+*Nucleic Acids Research* 53(2), gkaf018.
+[doi:10.1093/nar/gkaf018](https://doi.org/10.1093/nar/gkaf018).
 
 Baldoni PL\#, Chen Y\#, Hediyeh-zadeh S, Liao Y, Dong X, Ritchie ME, Shi W, Smyth GK (2024).
 Dividing out quantification uncertainty allows efficient assessment of differential transcript expression with edgeR.
